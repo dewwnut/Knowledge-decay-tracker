@@ -1,22 +1,21 @@
 # Knowledge Decay Tracker (KDT)
 
-Measure the “half‑life” of technical answers (starting with Stack Overflow) —
-how quickly they become obsolete — using survival analysis.
-
-## What you can do right now (MVP)
-1) **Fetch Stack Overflow answers** for a tag (e.g., `pandas`) and save raw JSON/CSV.
-2) **Explore data** in `notebooks/01_fetch_stackoverflow.ipynb`.
-3) (Next) Label obsolescence events and train survival models.
+**Track the “half-life” of technical answers on Stack Overflow — how quickly they become outdated.**
 
 ---
 
-## Quickstart (VS Code friendly)
+## Overview
 
-### 0) Prereqs
-- Python 3.10+
-- VS Code with the **Python** and **Jupyter** extensions
-- (Optional) A Stack Exchange API key
+Knowledge Decay Tracker (KDT) fetches recent Stack Overflow answers for a specific tag, analyzes answer quality, and visualizes potential knowledge decay with an interactive dashboard.  
 
+Key features:
+
+- Fetch and process Stack Overflow answers by tag
+- Compute knowledge decay metrics
+- Explore data with Jupyter notebooks
+- Interactive dashboard with Streamlit and Plotly
+- Optional ML-based decay prediction
+  
 ### 1) Create and activate a virtual env
 ```bash
 python -m venv .venv
@@ -48,8 +47,12 @@ python scripts/fetch_answers.py --tag pandas --days 365 --out data/raw/pandas_an
 
 > Tip: If you get rate-limited, add a `--sleep 0.5` or provide an API key in `.env`.
 
----
+### 6) Run the dashboard
+```bash
+streamlit run app.py
+```
 
+---
 ## Project layout
 ```
 knowledge-decay-tracker/
@@ -69,10 +72,6 @@ knowledge-decay-tracker/
 
 ---
 
-## Next steps (high level)
-- **Labeling v1:** detect obsolescence signals from comments/edits (regex + heuristics).
-- **Survival baseline:** Kaplan–Meier per tag; compute half‑life + confidence intervals.
-- **Dashboard:** Streamlit to visualize survival curves and at-risk answers.
-- **API:** FastAPI endpoints for tag half-life and answer staleness scores.
+Author
 
-See the project blueprint for detailed milestones.
+Nada Badran
